@@ -775,7 +775,7 @@
         <a class="material" href="https://github.com/daniloziva/agent-that-says-no">
           <div>
             <h3>The agent kit</h3>
-            <p>Agents, orchestrator and setup for Claude Code. Clone it, open Claude Code in it, run it.</p>
+            <p>Agents, orchestrator and setup for Claude Code. Clone it, or install it as a plugin, and run it.</p>
           </div>
           <span class="go">github.com/daniloziva/agent-that-says-no →</span>
         </a>
@@ -804,6 +804,7 @@
         <div class="switch" role="tablist" aria-label="Where to run it">
           <button type="button" role="tab" id="tab-laptop" aria-controls="panel-laptop" aria-selected="true" data-group="where">Laptop</button>
           <button type="button" role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" data-group="where">Claude app</button>
+          <button type="button" role="tab" id="tab-plugin" aria-controls="panel-plugin" aria-selected="false" data-group="where">Plugin</button>
         </div>
       </div>
 
@@ -819,6 +820,28 @@
             <li>Add your fork in Claude Code</li>
             <li>Start a session in it</li>
           </ol>
+      </div>
+
+      <div class="panel" id="panel-plugin" role="tabpanel" aria-labelledby="tab-plugin" data-group="where" hidden>
+        <p class="panel-sub">Install it once as a Claude Code plugin, in the terminal or in VS Code. You need git and Node 22+.</p>
+        <ol class="steps">
+            <li>
+              <span class="label">Add the marketplace</span>
+              <div class="cmd"><code>/plugin marketplace add daniloziva/agent-that-says-no</code><button class="copy" type="button">copy</button></div>
+            </li>
+            <li>
+              <span class="label">Install vet</span>
+              <div class="cmd"><code>/plugin install vet@agent-that-says-no</code><button class="copy" type="button">copy</button></div>
+            </li>
+            <li>
+              <span class="label">Open an empty folder for your vet work and start Claude Code there</span>
+            </li>
+          </ol>
+        <p class="note">
+            Installed as a plugin, the commands below carry its name: <code>/vet:setup</code>, <code>/vet:vet</code>,
+            <code>/vet:history</code>, <code>/vet:add-client</code>. In VS Code you can also type <code>/plugins</code>
+            and add the marketplace from there.
+          </p>
       </div>
 
       <div class="switch-row">
@@ -940,7 +963,7 @@
     }
 
 
-    // Switches: laptop / Claude app, and demo / your own client
+    // Switches: laptop / Claude app / plugin, and demo / your own client
     document.querySelectorAll('.switch button').forEach(function (tab) {
       tab.addEventListener('click', function () {
         const group = tab.dataset.group;
